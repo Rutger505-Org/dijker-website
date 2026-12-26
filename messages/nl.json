@@ -13,13 +13,12 @@
     "language": "Taal"
   },
   "hero": {
-    "slogan": "move yourself",
-    "title": "the dijker",
     "lead": "De dijker ziet eruit alsof hij al jaren rondrijdt. Toch bestond zo'n voertuig nog niet.",
     "sub": "De dijker heeft pedalen, en dat is dan ook de enige overeenkomst met een fietsaandrijving! De dijker heeft een compleet nieuw ontwikkelde aandrijving, de spiral belt drive multispeed®.",
     "cta": "Bekijk de video",
     "contactCta": "Neem contact op",
-    "teaserTitle": "the dijker, teaser"
+    "teaserTitle": "the dijker, teaser",
+    "illustrationAlt": "De dijker onderweg naar de stad, langs bomen en windmolens"
   },
   "dijker": {
     "heading": "De dijker basics",
@@ -64,7 +63,6 @@
     "awardLink": "Bekijk de wedstrijd",
     "awardAlt": "De dijker bij het Erfinderlabor op de Spezialradmesse 2019",
     "videoAnimation": "Animatie van de spiral belt drive multispeed®. De riem wikkelt zich in een spiraal om de wielas.",
-    "schematic": "3D-ontwerptekening van de dijker, met chassis, zitting, stuur en neuskap.",
     "schematicAlt": "Schematische 3D-tekening van de dijker",
     "videoDrive": "De spiral belt drive multispeed® in het echt. Je ziet de riemen om de wielas wikkelen.",
     "driveCta": "Speel de animatie af"
@@ -81,8 +79,7 @@
   },
   "investing": {
     "heading": "Investeren",
-    "body": "De dijker rijdt. Nu is het tijd om hem verder te ontwikkelen en op de markt te brengen. Wil je investeren, of een grote rol spelen in het project? Neem contact op.",
-    "cta": "Neem contact op"
+    "body": "De dijker rijdt. Nu is het tijd om hem verder te ontwikkelen en op de markt te brengen. Wil je investeren, of een grote rol spelen in het project? Neem contact op."
   },
   "contact": {
     "heading": "Neem contact op",

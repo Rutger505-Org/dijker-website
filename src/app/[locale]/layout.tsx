@@ -16,10 +16,10 @@ import { structuredData } from "@/lib/structured-data";
 
 // Self-hosted (Fontsource variable, latin) so the Docker build needs no
 // network access to Google Fonts, which fails intermittently on CI runners.
-const geistSans = localFont({
-  src: "../../fonts/geist-latin-variable.woff2",
-  weight: "100 900",
-  variable: "--font-geist-sans",
+const figtree = localFont({
+  src: "../../fonts/figtree-latin-variable.woff2",
+  weight: "300 900",
+  variable: "--font-figtree",
 });
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#5e7326",
+  themeColor: "#d9ebf1",
 };
 
 export function generateStaticParams() {
@@ -58,7 +58,7 @@ export default async function LocaleLayout({
   const jsonLd = await structuredData(locale);
 
   return (
-    <html lang={locale} className={geistSans.variable}>
+    <html lang={locale} className={figtree.variable}>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <script
           type="application/ld+json"

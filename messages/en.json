@@ -13,13 +13,12 @@
     "language": "Language"
   },
   "hero": {
-    "slogan": "move yourself",
-    "title": "the dijker",
     "lead": "The dijker looks like it has been on the road for decades. Yet nothing like it existed before.",
     "sub": "The dijker has pedals, and that is the only analogy with a bicycle drive! The dijker has a completely newly developed mechanism, the spiral belt drive multispeed®.",
     "cta": "Watch the video",
     "contactCta": "Get in touch",
-    "teaserTitle": "the dijker, teaser"
+    "teaserTitle": "the dijker, teaser",
+    "illustrationAlt": "The dijker on its way to the city, past trees and wind turbines"
   },
   "dijker": {
     "heading": "The dijker basics",
@@ -64,7 +63,6 @@
     "awardLink": "See the competition",
     "awardAlt": "The dijker at the Erfinderlabor, Spezialradmesse 2019",
     "videoAnimation": "Animation of the spiral belt drive multispeed®. The belt winds around the wheel axle in a spiral.",
-    "schematic": "3D design drawing of the dijker, showing the chassis, seat, steering and nose cover.",
     "schematicAlt": "Schematic 3D drawing of the dijker",
     "videoDrive": "The spiral belt drive multispeed® in real life. Watch the belts wind around the wheel axle.",
     "driveCta": "Play the animation"
@@ -81,8 +79,7 @@
   },
   "investing": {
     "heading": "Investing",
-    "body": "The dijker works. The next step is further development and bringing it to market. Want to invest, or take on a major role in the project? Get in touch.",
-    "cta": "Get in touch"
+    "body": "The dijker works. The next step is further development and bringing it to market. Want to invest, or take on a major role in the project? Get in touch."
   },
   "contact": {
     "heading": "Get in touch",

@@ -1,12 +1,12 @@
+import { Contact } from "@/components/site/contact";
+import { Creator } from "@/components/site/creator";
+import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
-import { Teaser } from "@/components/site/teaser";
-import { Properties } from "@/components/site/properties";
-import { Technique } from "@/components/site/technique";
-import { Creator } from "@/components/site/creator";
 import { Investing } from "@/components/site/investing";
-import { Contact } from "@/components/site/contact";
-import { Footer } from "@/components/site/footer";
+import { Properties } from "@/components/site/properties";
+import { Container } from "@/components/site/section";
+import { Technique } from "@/components/site/technique";
 import { routing } from "@/i18n/routing";
 import {
   languageAlternates,
@@ -17,6 +17,7 @@ import {
 } from "@/lib/site";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
 
 export async function generateMetadata({
   params,
@@ -69,14 +70,24 @@ export default async function HomePage({
   return (
     <>
       <Header />
-      <main className="scroll-smooth">
+      <main>
         <Hero />
-        <Teaser />
         <Properties />
         <Technique />
         <Creator />
-        <Investing />
-        <Contact />
+        <div className="bg-mist">
+          <Container className="grid gap-12 py-16 md:py-28 lg:grid-cols-2 lg:gap-18">
+            <Investing />
+            <Contact />
+          </Container>
+          <Image
+            src="/media/illustrations/arrival.svg"
+            alt=""
+            width={1440}
+            height={130}
+            className="h-[clamp(5.625rem,9vw,10.625rem)] w-full object-cover object-[22%_100%]"
+          />
+        </div>
       </main>
       <Footer />
     </>

@@ -1,6 +1,7 @@
 "use client";
 
 import { LanguageSwitcher } from "@/components/site/language-switcher";
+import { Container } from "@/components/site/section";
 import { localePath } from "@/lib/site";
 import { Menu, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -21,54 +22,57 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-primary text-primary-foreground shadow-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href={`${home}#top`} aria-label="the dijker" className="flex items-center">
+    <header className="bg-mist sticky top-0 z-50">
+      <Container className="flex h-20 items-center justify-between">
+        <a href={`${home}#top`} aria-label="the dijker">
           <Image
-            src="/media/dijker-logo.webp"
+            src="/media/dijker-logo-ink.svg"
             alt="the dijker"
-            width={1375}
-            height={369}
+            width={164}
+            height={44}
             priority
-            sizes="140px"
-            className="h-9 w-auto"
+            className="h-11 w-auto"
           />
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex">
-          {sections.map((s) => (
-            <a
-              key={s}
-              href={`${home}#${s}`}
-              className="text-sm text-primary-foreground/80 transition-colors hover:text-primary-foreground"
-            >
-              {t(s)}
-            </a>
-          ))}
+        <div className="hidden items-center gap-6.5 lg:flex">
+          <nav className="flex gap-6.5">
+            {sections.map((s) => (
+              <a
+                key={s}
+                href={`${home}#${s}`}
+                className="py-3 font-semibold underline-offset-4 hover:underline"
+              >
+                {t(s)}
+              </a>
+            ))}
+          </nav>
           <LanguageSwitcher />
-        </nav>
+        </div>
 
-        <div className="flex items-center gap-4 md:hidden">
+        <div className="flex items-center gap-3 lg:hidden">
           <LanguageSwitcher />
           <button
             type="button"
             aria-label="Menu"
+            aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
+            className="-mr-2.5 flex size-11 items-center justify-center"
           >
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
-      </div>
+      </Container>
 
       {open && (
-        <nav className="border-t border-primary-foreground/20 bg-primary px-6 py-4 md:hidden">
-          <ul className="flex flex-col gap-3">
+        <nav className="border-foreground/15 bg-mist absolute inset-x-0 border-t px-5 py-3 shadow-lg md:px-12 lg:hidden">
+          <ul>
             {sections.map((s) => (
               <li key={s}>
                 <a
                   href={`${home}#${s}`}
                   onClick={() => setOpen(false)}
-                  className="block py-1 text-base font-medium"
+                  className="block py-3 text-lg font-semibold"
                 >
                   {t(s)}
                 </a>
