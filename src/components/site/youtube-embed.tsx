@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { Play } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const playEvent = "dijker:play-video";
@@ -61,7 +61,7 @@ export function YouTubeEmbed({
         sizes="(min-width: 768px) 50vw, 100vw"
         className="object-cover"
       />
-      <span className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/70 text-white transition-colors group-hover:bg-red-600">
+      <span className="bg-lime text-primary absolute bottom-5 left-5 flex size-16 items-center justify-center rounded-full transition-transform group-hover:scale-110">
         <Play className="ml-1 size-7 fill-current" />
       </span>
     </button>

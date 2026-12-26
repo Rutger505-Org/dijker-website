@@ -1,3 +1,5 @@
+import { Container, SectionHeading } from "@/components/site/section";
+import { Teaser } from "@/components/site/teaser";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
@@ -7,52 +9,52 @@ export function Properties() {
   const t = useTranslations("dijker");
 
   return (
-    <section id="dijker" className="border-t border-border bg-muted/30">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <div className="max-w-2xl space-y-4">
-          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-            {t("heading")}
-          </h2>
+    <section id="dijker">
+      <Container className="space-y-16 py-16 md:space-y-28 md:py-28">
+        <div className="grid items-center gap-9 lg:grid-cols-2 lg:gap-18">
+          <div className="space-y-5">
+            <SectionHeading>{t("heading")}</SectionHeading>
+            <p className="max-w-[60ch] text-lg text-pretty">{t("body")}</p>
+          </div>
+          <Teaser />
         </div>
 
-        <p className="mt-8 max-w-3xl text-lg text-foreground/90 md:text-xl">
-          {t("body")}
-        </p>
+        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-18">
+          <div className="space-y-8">
+            <SectionHeading>{t("highlightsHeading")}</SectionHeading>
+            <Image
+              src="/media/illustrations/nose-cover.svg"
+              alt=""
+              width={700}
+              height={620}
+              className="aspect-3/2 w-full rounded-3xl object-cover object-[50%_60%] lg:aspect-6/5"
+            />
+            <p className="max-w-[60ch] text-pretty">
+              {t.rich("closing", {
+                em: (chunks) => (
+                  <strong className="mt-8 block text-xl leading-snug font-bold">
+                    {chunks}
+                  </strong>
+                ),
+              })}
+            </p>
+          </div>
 
-        <h3 className="mt-14 text-2xl font-semibold tracking-tight">
-          {t("highlightsHeading")}
-        </h3>
-
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          {items.map((key) => (
-            <div
-              key={key}
-              className="overflow-hidden rounded-xl border border-border bg-background"
-            >
-              <Image
-                src={`/media/highlights/${key}.webp`}
-                alt=""
-                width={1056}
-                height={393}
-                sizes="(min-width: 1024px) 220px, (min-width: 640px) 50vw, 100vw"
-                className="h-auto w-full"
-              />
-              <div className="p-6 pt-4">
-                <h4 className="text-lg font-semibold">
+          <div className="divide-border border-border divide-y border-y">
+            {items.map((key) => (
+              <div
+                key={key}
+                className="grid gap-x-6 gap-y-1.5 py-6.5 sm:grid-cols-[9.375rem_1fr]"
+              >
+                <h3 className="text-[1.625rem] leading-tight font-bold tracking-tight">
                   {t(`props.${key}.title`)}
-                </h4>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {t(`props.${key}.text`)}
-                </p>
+                </h3>
+                <p className="text-pretty">{t(`props.${key}.text`)}</p>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-
-        <p className="mt-14 max-w-3xl text-lg text-foreground/90 md:text-xl">
-          {t.rich("closing", { em: (chunks) => <em>{chunks}</em> })}
-        </p>
-      </div>
+      </Container>
     </section>
   );
 }

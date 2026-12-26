@@ -1,22 +1,15 @@
-import { Button } from "@/components/ui/button";
+import { SectionHeading } from "@/components/site/section";
 import { useTranslations } from "next-intl";
 
 export function Investing() {
   const t = useTranslations("investing");
 
   return (
-    <section id="investing" className="border-t border-border">
-      <div className="mx-auto max-w-3xl px-6 py-20 text-center md:py-28">
-        <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-          {t("heading")}
-        </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
-          {t("body")}
-        </p>
-        <Button asChild size="lg" className="mt-8">
-          <a href="#contact">{t("cta")}</a>
-        </Button>
-      </div>
+    <section id="investing" className="space-y-5">
+      <SectionHeading>{t("heading")}</SectionHeading>
+      <p className="max-w-[28em] text-xl text-pretty md:text-[1.375rem] md:leading-normal">
+        {t("body")}
+      </p>
     </section>
   );
 }

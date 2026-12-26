@@ -4,7 +4,6 @@ import { languageAlternates, localeUrl, siteUrl } from "@/lib/site";
 
 const images = [
   "/media/img007.webp",
-  "/media/relaxen-poster.webp",
   "/media/brake_lever.webp",
   "/media/alibre.webp",
   "/media/uitvinder.webp",

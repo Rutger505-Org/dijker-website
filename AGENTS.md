@@ -17,12 +17,12 @@ diff <(jq -r 'paths|join(".")' messages/nl.json) <(jq -r 'paths|join(".")' messa
 ## Map
 
 - `src/app/[locale]/page.tsx`: section order + metadata. `layout.tsx`: fonts, providers. `[...rest]/` + `not-found.tsx`: localized 404.
-- `src/components/site/`: one file per section: `header`, `hero` (+ `hero-video`), `teaser`, `properties`, `technique`, `creator`, `investing`, `contact`, `footer`; shared `language-switcher`, `play-video-link`, `youtube-embed` (loads YouTube only after a click).
+- `src/components/site/`: one file per section: `header`, `hero`, `properties` (+ `teaser` video), `technique`, `creator`, `investing`, `contact`, `footer`; shared `section` (`Container`, `SectionHeading`), `language-switcher`, `play-video-link`, `youtube-embed` (loads YouTube only after a click).
 - `messages/nl.json` + `messages/en.json`: all text, one namespace per section (`dijker` = teaser/properties).
 - `src/app/actions/contact.ts` `submitContact` (zod, `ContactState`).
 - `src/lib/site.ts`: `siteUrl`, `ogImage`, `localeUrl`, `languageAlternates`. `src/lib/structured-data.ts`: JSON-LD. `src/app/sitemap.ts` (image list), `src/app/robots.ts`.
 - `src/i18n/`: `routing.ts`, `locales.ts`, `request.ts`, `navigation.ts`; `src/proxy.ts`: locale middleware. `next.config.ts`: `/` redirect, security + media cache headers.
-- `public/media/`: photos, videos, PDFs. `src/fonts/`: self-hosted font.
+- `public/media/`: photos, videos, PDFs; `illustrations/`: drawn scenes (SVG). `src/fonts/`: self-hosted font.
 - `deploy/compose.app.yml` (`migrate`, `web`), `deploy/compose.proxy.yml` (Caddy), `deploy/caddy/Caddyfile`. `.github/workflows/deploy.yaml`: build, upload, compose up, smoke test.
 - Template leftovers the site itself doesn't use: `src/server/{api,auth.ts,db}`, `src/trpc`. Their env vars and the migration still run, so don't drop them halfway.
 
@@ -65,3 +65,13 @@ diff <(jq -r 'paths|join(".")' messages/nl.json) <(jq -r 'paths|join(".")' messa
 - `NEXT_PUBLIC_SITE_URL` is a build arg from `BASE_DOMAIN`, so it can't change at runtime.
 - `DEPLOYMENT_AUTH_EMAIL_HOST/PORT/USER/PASSWORD` **must be repo secrets**: org secrets with the same names win over repo variables.
 - Strato SMTP: port 465 only (SSL; STARTTLS 587 fails). From = `AUTH_EMAIL_FROM <AUTH_EMAIL_USER>`; Strato rejects a From that differs from the login.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
