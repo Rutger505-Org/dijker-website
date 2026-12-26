@@ -13,7 +13,15 @@ jobs:
   code-quality:
     uses: ./.github/workflows/code-quality.yaml
 
-  deploy:
+  # Previews don't wait for the checks, so feedback on a pull request stays fast.
+  deploy-preview:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/deploy.yaml
+    secrets: inherit
+
+  deploy-production:
+    if: github.event_name == 'push'
+    needs: code-quality
     uses: ./.github/workflows/deploy.yaml
     secrets: inherit
 

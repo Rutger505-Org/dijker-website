@@ -184,7 +184,17 @@ jobs:
           EOF
 
       - name: Smoke test
-        run: curl --fail --silent --show-error --output /dev/null --retry 12 --retry-delay 5 --retry-all-errors "https://$DEPLOY_HOSTNAME/"
+        # Checks the pages themselves: "/" is only a redirect, which curl counts as success.
+        run: |
+          set -euo pipefail
+          for path in /nl /en; do
+            status=$(curl --fail --silent --show-error --output /dev/null --write-out '%{http_code}' --retry 12 --retry-delay 5 --retry-all-errors "https://$DEPLOY_HOSTNAME$path")
+            echo "$path $status"
+            if [ "$status" != 200 ]; then
+              echo "::error::Smoke test of $path returned $status instead of 200"
+              exit 1
+            fi
+          done
 
   destroy-pr-environment:
     if: github.event.action == 'closed'

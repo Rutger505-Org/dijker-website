@@ -35,3 +35,17 @@ jobs:
 
       - name: Run typecheck
         run: bun run typecheck
+
+  messages:
+    name: Check translation keys
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compare message keys
+        run: |
+          if ! diff <(jq -r 'paths|join(".")' messages/nl.json) <(jq -r 'paths|join(".")' messages/en.json); then
+            echo "::error::messages/nl.json (<) and messages/en.json (>) don't have the same keys in the same order"
+            exit 1
+          fi
