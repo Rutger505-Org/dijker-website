@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { Play } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 const playEvent = "dijker:play-video";
 
@@ -21,7 +20,7 @@ export function YouTubeEmbed({
 }: {
   id: string;
   title: string;
-  poster: string;
+  poster: ReactNode;
   playLabel: string;
 }) {
   const [playing, setPlaying] = useState(false);
@@ -54,14 +53,8 @@ export function YouTubeEmbed({
       aria-label={`${playLabel}: ${title}`}
       className="group relative block h-full w-full cursor-pointer"
     >
-      <Image
-        src={poster}
-        alt=""
-        fill
-        sizes="(min-width: 768px) 50vw, 100vw"
-        className="object-cover"
-      />
-      <span className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/70 text-white transition-colors group-hover:bg-red-600">
+      {poster}
+      <span className="absolute bottom-4 left-4 flex size-16 items-center justify-center rounded-full bg-accent text-accent-foreground transition-transform group-hover:scale-110 md:bottom-6 md:left-6">
         <Play className="ml-1 size-7 fill-current" />
       </span>
     </button>

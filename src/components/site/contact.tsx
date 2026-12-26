@@ -26,22 +26,22 @@ export function Contact() {
   );
 
   return (
-    <section id="contact" className="border-t border-border bg-muted/30">
-      <div className="mx-auto max-w-2xl px-6 py-20 md:py-28">
-        <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-          {t("heading")}
-        </h2>
-        <p className="mt-4 text-muted-foreground">{t("sub")}</p>
+    <section id="contact" className="bg-background">
+      <div className="wrap grid gap-10 py-20 md:grid-cols-[5fr_7fr] md:gap-16 md:py-28">
+        <div>
+          <h2 className="display text-4xl md:text-5xl">{t("heading")}</h2>
+          <p className="mt-5 max-w-prose text-lg">{t("sub")}</p>
+        </div>
 
         {state.status === "success" ? (
           <p
             role="status"
-            className="mt-8 rounded-lg border border-border bg-background p-4 text-sm font-medium"
+            className="self-start rounded-lg bg-accent p-6 text-lg font-semibold text-accent-foreground"
           >
             {t("success")}
           </p>
         ) : (
-          <form action={formAction} className="mt-8 space-y-5">
+          <form action={formAction} className="space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="firstName">{t("firstName")} *</Label>
@@ -68,7 +68,7 @@ export function Contact() {
                 required
                 maxLength={5000}
                 rows={5}
-                className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </div>
 
@@ -79,7 +79,7 @@ export function Contact() {
             )}
 
             <div className="flex items-center justify-between gap-4">
-              <p className="text-xs text-muted-foreground">* {t("required")}</p>
+              <p className="text-sm text-muted-foreground">* {t("required")}</p>
               <SubmitButton />
             </div>
           </form>

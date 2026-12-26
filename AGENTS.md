@@ -17,8 +17,8 @@ diff <(jq -r 'paths|join(".")' messages/nl.json) <(jq -r 'paths|join(".")' messa
 ## Map
 
 - `src/app/[locale]/page.tsx`: section order + metadata. `layout.tsx`: fonts, providers. `[...rest]/` + `not-found.tsx`: localized 404.
-- `src/components/site/`: one file per section: `header`, `hero` (+ `hero-video`), `teaser`, `properties`, `technique`, `creator`, `investing`, `contact`, `footer`; shared `language-switcher`, `play-video-link`, `youtube-embed` (loads YouTube only after a click).
-- `messages/nl.json` + `messages/en.json`: all text, one namespace per section (`dijker` = teaser/properties).
+- `src/components/site/`: one file per section: `header`, `hero` (+ `hero-video`, teaser video), `properties` (+ `vehicle-drawing`: SVG whose callouts line up with the 5 columns), `technique` (+ `belt-drive-demo`: interactive gear model), `creator`, `investing`, `contact`, `footer`; shared `wordmark` (logo as CSS mask, takes text colour), `language-switcher`, `play-video-link`, `youtube-embed` (loads YouTube only after a click).
+- `messages/nl.json` + `messages/en.json`: all text, one namespace per section (`dijker` = properties).
 - `src/app/actions/contact.ts` `submitContact` (zod, `ContactState`).
 - `src/lib/site.ts`: `siteUrl`, `ogImage`, `localeUrl`, `languageAlternates`. `src/lib/structured-data.ts`: JSON-LD. `src/app/sitemap.ts` (image list), `src/app/robots.ts`.
 - `src/i18n/`: `routing.ts`, `locales.ts`, `request.ts`, `navigation.ts`; `src/proxy.ts`: locale middleware. `next.config.ts`: `/` redirect, security + media cache headers.

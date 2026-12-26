@@ -67,7 +67,13 @@
     "schematic": "3D-ontwerptekening van de dijker, met chassis, zitting, stuur en neuskap.",
     "schematicAlt": "Schematische 3D-tekening van de dijker",
     "videoDrive": "De spiral belt drive multispeed® in het echt. Je ziet de riemen om de wielas wikkelen.",
-    "driveCta": "Speel de animatie af"
+    "driveCta": "Speel de animatie af",
+    "gear": "Versnelling",
+    "gearLight": "Grote diameter, licht",
+    "gearHeavy": "Kleine diameter, zwaar",
+    "push": "Duw het pedaal",
+    "demoAlt": "Vereenvoudigde tekening: een riem loopt van het pedaal naar een spiraal om de wielas",
+    "demoNote": "Vereenvoudigd model. Kies een versnelling, duw, en kijk hoe ver het wiel draait."
   },
   "creator": {
     "heading": "De uitvinder",

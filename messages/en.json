@@ -67,7 +67,13 @@
     "schematic": "3D design drawing of the dijker, showing the chassis, seat, steering and nose cover.",
     "schematicAlt": "Schematic 3D drawing of the dijker",
     "videoDrive": "The spiral belt drive multispeed® in real life. Watch the belts wind around the wheel axle.",
-    "driveCta": "Play the animation"
+    "driveCta": "Play the animation",
+    "gear": "Gear",
+    "gearLight": "Large diameter, light",
+    "gearHeavy": "Small diameter, heavy",
+    "push": "Push the pedal",
+    "demoAlt": "Simplified drawing: a belt runs from the pedal to a spiral around the wheel axle",
+    "demoNote": "Simplified model. Pick a gear, push, and see how far the wheel turns."
   },
   "creator": {
     "heading": "The inventor",

@@ -1,54 +1,71 @@
 import { Button } from "@/components/ui/button";
 import { HeroVideo } from "@/components/site/hero-video";
 import { PlayVideoLink } from "@/components/site/play-video-link";
-import { teaserVideoId } from "@/components/site/teaser";
+import { Wordmark } from "@/components/site/wordmark";
+import { YouTubeEmbed } from "@/components/site/youtube-embed";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
+const teaserVideoId = "wBGHEWJOHyo";
+
 export function Hero() {
-  const t = useTranslations("hero");
+  const t = useTranslations();
 
   return (
     <section
       id="top"
-      className="relative isolate flex min-h-[85svh] items-end overflow-hidden bg-black text-white"
+      className="overflow-hidden bg-accent pt-20 text-accent-foreground"
     >
-      <Image
-        src="/media/relaxen-poster.webp"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-30 object-cover"
-      />
-      <HeroVideo src="/media/relaxen.mp4" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/45 to-black/20" />
+      <div className="wrap">
+        <h1 id="hero-wordmark">
+          <span className="sr-only">{t("hero.title")}</span>
+          <Wordmark className="mx-auto w-full md:max-w-[min(100%,150svh)]" />
+        </h1>
+      </div>
 
-      <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-28 md:pb-24 md:pt-36">
-        <div className="max-w-xl space-y-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-white/80">
-            {t("slogan")}
-          </p>
-          <h1 className="text-5xl font-semibold tracking-tight md:text-6xl">
-            {t("title")}
-          </h1>
-          <p className="text-lg text-white/90">{t("lead")}</p>
-          <p className="text-white/75">{t("sub")}</p>
-          <div className="flex flex-wrap gap-3 pt-2">
+      <div className="wrap mt-8 grid gap-10 md:mt-10 md:grid-cols-[5fr_7fr] md:gap-12">
+        <div className="pb-2 md:pb-16">
+          <p className="display text-2xl lg:text-3xl">{t("hero.lead")}</p>
+          <p className="mt-5 max-w-prose text-lg">{t("hero.sub")}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg">
               <PlayVideoLink href="#video" videoId={teaserVideoId}>
-                {t("cta")}
+                {t("hero.cta")}
               </PlayVideoLink>
             </Button>
             <Button
               asChild
               size="lg"
               variant="outline"
-              className="border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white"
+              className="border-2 border-primary bg-transparent shadow-none hover:bg-primary hover:text-primary-foreground"
             >
-              <a href="#contact">{t("contactCta")}</a>
+              <a href="#contact">{t("hero.contactCta")}</a>
             </Button>
           </div>
+        </div>
+
+        <div
+          id="video"
+          className="relative -mx-5 aspect-video scroll-mt-20 self-end overflow-hidden bg-primary md:mx-0 md:mr-[calc(-1*max(clamp(1.25rem,4vw,3rem),(100vw-80rem)/2+3rem))] md:rounded-tl-[4rem]"
+        >
+          <YouTubeEmbed
+            id={teaserVideoId}
+            title={t("hero.teaserTitle")}
+            playLabel={t("technique.play")}
+            poster={
+              <>
+                <Image
+                  src="/media/relaxen-poster.webp"
+                  alt=""
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 60vw, 100vw"
+                  className="object-cover"
+                />
+                <HeroVideo src="/media/relaxen.mp4" />
+              </>
+            }
+          />
         </div>
       </div>
     </section>

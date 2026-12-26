@@ -1,11 +1,12 @@
 "use client";
 
 import { LanguageSwitcher } from "@/components/site/language-switcher";
+import { Wordmark } from "@/components/site/wordmark";
+import { cn } from "@/lib/utils";
 import { localePath } from "@/lib/site";
 import { Menu, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const sections = [
   "dijker",
@@ -15,24 +16,34 @@ const sections = [
   "contact",
 ] as const;
 
-export function Header() {
+// Over the hero the large wordmark is already in view, so the small one only
+// appears once that has scrolled away.
+export function Header({ overHero = false }: { overHero?: boolean }) {
   const t = useTranslations("nav");
   const home = localePath(useLocale());
   const [open, setOpen] = useState(false);
+  const [showLogo, setShowLogo] = useState(!overHero);
+
+  useEffect(() => {
+    const wordmark = document.getElementById("hero-wordmark");
+    if (!overHero || !wordmark) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowLogo(!entry?.isIntersecting),
+      { rootMargin: "-64px 0px 0px" },
+    );
+    observer.observe(wordmark);
+    return () => observer.disconnect();
+  }, [overHero]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-primary text-primary-foreground shadow-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href={`${home}#top`} aria-label="the dijker" className="flex items-center">
-          <Image
-            src="/media/dijker-logo.webp"
-            alt="the dijker"
-            width={1375}
-            height={369}
-            priority
-            sizes="140px"
-            className="h-9 w-auto"
-          />
+    <header className="fixed inset-x-0 top-0 z-50 bg-accent text-accent-foreground">
+      <div className="wrap flex h-16 items-center justify-between">
+        <a href={`${home}#top`} aria-label="the dijker" className={cn(
+            "transition-opacity focus-visible:opacity-100 motion-reduce:transition-none",
+            !showLogo && "opacity-0",
+          )}
+        >
+          <Wordmark className="h-9" />
         </a>
 
         <nav className="hidden items-center gap-7 md:flex">
@@ -40,7 +51,7 @@ export function Header() {
             <a
               key={s}
               href={`${home}#${s}`}
-              className="text-sm text-primary-foreground/80 transition-colors hover:text-primary-foreground"
+              className="font-medium decoration-2 underline-offset-8 hover:underline"
             >
               {t(s)}
             </a>
@@ -53,6 +64,8 @@ export function Header() {
           <button
             type="button"
             aria-label="Menu"
+            aria-expanded={open}
+            className="-mr-2.5 p-2.5"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
@@ -61,14 +74,14 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-primary-foreground/20 bg-primary px-6 py-4 md:hidden">
+        <nav className="border-t border-accent-foreground/25 bg-accent px-6 py-4 md:hidden">
           <ul className="flex flex-col gap-3">
             {sections.map((s) => (
               <li key={s}>
                 <a
                   href={`${home}#${s}`}
                   onClick={() => setOpen(false)}
-                  className="block py-1 text-base font-medium"
+                  className="block py-2 text-lg font-medium"
                 >
                   {t(s)}
                 </a>

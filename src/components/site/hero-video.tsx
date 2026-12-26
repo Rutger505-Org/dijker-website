@@ -8,6 +8,7 @@ export function HeroVideo({ src }: { src: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const attach = () => {
       const video = ref.current;
       if (!video) return;
@@ -25,7 +26,7 @@ export function HeroVideo({ src }: { src: string }) {
   return (
     <video
       ref={ref}
-      className="absolute inset-0 -z-20 h-full w-full object-cover"
+      className="absolute inset-0 h-full w-full object-cover"
       autoPlay
       muted
       loop

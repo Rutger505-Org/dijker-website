@@ -13,7 +13,7 @@ export default function NotFound() {
       <title>{`${t("heading")} | ${siteName}`}</title>
       <Header />
       <main className="mx-auto flex min-h-[70svh] max-w-2xl flex-col items-start justify-center gap-5 px-6 pt-16">
-        <h1 className="text-4xl font-semibold tracking-tight">
+        <h1 className="display text-4xl md:text-5xl">
           {t("heading")}
         </h1>
         <p className="text-lg text-muted-foreground">{t("body")}</p>
