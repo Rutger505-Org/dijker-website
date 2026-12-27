@@ -46,7 +46,7 @@ diff <(jq -r 'paths|join(".")' messages/nl.json) <(jq -r 'paths|join(".")' messa
 
 ## Rules
 
-- Keep `nl.json` and `en.json` in sync.
+- Keep `nl.json` and `en.json` in sync, same keys in the same order (CI).
 - Default `nl`, `localePrefix: "always"`; `/` → `/nl` permanent; `localeDetection` + `alternateLinks` off on purpose (see `src/i18n/routing.ts`).
 - Keep section ids `#dijker`, `#technique`, `#creator`, `#investing`, `#contact`: the Caddy redirects from old domains point at them.
 - No `lastModified` in the sitemap (comment there).
@@ -58,6 +58,7 @@ diff <(jq -r 'paths|join(".")' messages/nl.json) <(jq -r 'paths|join(".")' messa
 - Every merge to main (also docs-only) redeploys prod; no `workflow_dispatch`.
 - Compose projects `dijker-production` / `dijker-pr-<N>`; `migrate` runs `bun db:migrate` before `web`. Prod DB copy: README "Database on the VM".
 - Caddy: one proxy for all envs, preview certs on demand (first request is slow), 301s from old domains (dijkersite.eu, dyker.org, myshelter.nl).
+- `ci.yaml`: the prod deploy waits for `code-quality.yaml`, previews don't. Smoke test: `/nl` and `/en` must return 200.
 
 ## Pitfalls
 
