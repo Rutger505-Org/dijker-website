@@ -3,14 +3,10 @@ import { z } from "zod";
 
 export const env = createEnv({
   server: {
-    DISCORD_WEBHOOK_URL: z.string().url().optional(),
-    DATABASE_SQLITE_PATH: z.string().optional().default("./data/db.sqlite"),
     NODE_ENV: z
       .enum(["development", "test", "production"])
       .optional()
       .default("development"),
-
-    AUTH_SECRET: z.string(),
 
     AUTH_EMAIL_FROM: z.string(),
     AUTH_EMAIL_HOST: z.string(),

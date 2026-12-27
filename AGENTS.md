@@ -1,6 +1,6 @@
 # dijker-website
 
-Site for "the dijker" (single page, nl + en). Based on Rutger505-Org/nextjs-template: same branch/PR rules and app pitfalls, see that repo's AGENTS.md. **Not on K8s**: own deploy to a VM with Docker Compose + Caddy. This file = where and how to change things; README "Deployments" = VM setup in depth.
+Site for "the dijker" (single page, nl + en). Based on Rutger505-Org/nextjs-template: same branch/PR rules and app pitfalls, see that repo's AGENTS.md, but without its auth, database and tRPC. **Not on K8s**: own deploy to a VM with Docker Compose + Caddy. This file = where and how to change things; README "Deployments" = VM setup in depth.
 
 ## Commands
 
@@ -8,7 +8,7 @@ Site for "the dijker" (single page, nl + en). Based on Rutger505-Org/nextjs-temp
 bun run --silent lint          # 0 warnings allowed (CI)
 bun run --silent typecheck     # tsc (CI); the build ignores type errors
 bunx eslint src/components/site/hero.tsx   # one file
-cp .env.example .env && bun db:migrate && bun dev
+cp .env.example .env && bun dev   # fill in the empty AUTH_EMAIL_* first
 diff <(jq -r 'paths|join(".")' messages/nl.json) <(jq -r 'paths|join(".")' messages/en.json)   # must be empty
 ```
 
@@ -23,8 +23,7 @@ diff <(jq -r 'paths|join(".")' messages/nl.json) <(jq -r 'paths|join(".")' messa
 - `src/lib/site.ts`: `siteUrl`, `ogImage`, `localeUrl`, `languageAlternates`. `src/lib/structured-data.ts`: JSON-LD. `src/app/sitemap.ts` (image list), `src/app/robots.ts`.
 - `src/i18n/`: `routing.ts`, `locales.ts`, `request.ts`, `navigation.ts`; `src/proxy.ts`: locale middleware. `next.config.ts`: `/` redirect, security + media cache headers.
 - `public/media/`: photos, videos, PDFs. `src/fonts/`: self-hosted font.
-- `deploy/compose.app.yml` (`migrate`, `web`), `deploy/compose.proxy.yml` (Caddy), `deploy/caddy/Caddyfile`. `.github/workflows/deploy.yaml`: build, upload, compose up, smoke test.
-- Template leftovers the site itself doesn't use: `src/server/{api,auth.ts,db}`, `src/trpc`. Their env vars and the migration still run, so don't drop them halfway.
+- `deploy/compose.app.yml` (`web`), `deploy/compose.proxy.yml` (Caddy), `deploy/caddy/Caddyfile`. `.github/workflows/deploy.yaml`: build, upload, compose up, smoke test.
 
 ## Data flow
 
@@ -54,9 +53,9 @@ diff <(jq -r 'paths|join(".")' messages/nl.json) <(jq -r 'paths|join(".")' messa
 
 ## Deploy
 
-- **Prod**: `https://dijker.eu` (`BASE_DOMAIN`). **Previews**: `https://pr-<N>.<PREVIEW_DOMAIN>` = `https://pr-<N>.dijker.rutgerpronk.com` (Strato DNS for dijker.eu has no wildcard); PR close removes the env incl. its DB volume.
+- **Prod**: `https://dijker.eu` (`BASE_DOMAIN`). **Previews**: `https://pr-<N>.<PREVIEW_DOMAIN>` = `https://pr-<N>.dijker.rutgerpronk.com` (Strato DNS for dijker.eu has no wildcard); PR close removes the env.
 - Every merge to main (also docs-only) redeploys prod; no `workflow_dispatch`.
-- Compose projects `dijker-production` / `dijker-pr-<N>`; `migrate` runs `bun db:migrate` before `web`. Prod DB copy: README "Database on the VM".
+- Compose projects `dijker-production` / `dijker-pr-<N>`.
 - Caddy: one proxy for all envs, preview certs on demand (first request is slow), 301s from old domains (dijkersite.eu, dyker.org, myshelter.nl).
 - `ci.yaml`: the prod deploy waits for `code-quality.yaml`, previews don't. Smoke test: `/nl` and `/en` must return 200.
 

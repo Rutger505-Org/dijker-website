@@ -1,7 +1,6 @@
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
 import tseslint from "typescript-eslint";
-import drizzle from "eslint-plugin-drizzle";
 import prettier from "eslint-config-prettier";
 
 export default tseslint.config(
@@ -19,7 +18,6 @@ export default tseslint.config(
         tsconfigRootDir: import.meta.dirname,
       },
     },
-    plugins: { drizzle },
     rules: {
       // New, stricter react-hooks rules shipped with eslint-config-next 16.
       // Demoted to warnings here so the Next 16 bump doesn't break CI; the
@@ -49,18 +47,6 @@ export default tseslint.config(
           checksVoidReturn: {
             attributes: false,
           },
-        },
-      ],
-      "drizzle/enforce-delete-with-where": [
-        "error",
-        {
-          drizzleObjectName: ["db", "ctx.db"],
-        },
-      ],
-      "drizzle/enforce-update-with-where": [
-        "error",
-        {
-          drizzleObjectName: ["db", "ctx.db"],
         },
       ],
     },

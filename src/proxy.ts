@@ -5,8 +5,7 @@ export default createMiddleware(routing);
 
 export const config = {
   // Match all pathnames except for
-  // - /api, /trpc (API routes)
   // - /_next, /_vercel (internals)
   // - files with an extension (e.g. /favicon.ico, /logo.webp)
-  matcher: ["/((?!api|trpc|_next|_vercel|.*\\..*).*)"],
+  matcher: ["/((?!_next|_vercel|.*\\..*).*)"],
 };
